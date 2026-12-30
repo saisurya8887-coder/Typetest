@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Improve your typing speed and accuracy with free online typing tests.">
+<title>TypeSprint — Free Online Typing Test</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c31;--panel2:#1a2540;--text:#edf2ff;--muted:#9ba9c7;--accent:#7c9cff;--good:#43d6a0;--bad:#ff6b7d;--line:#2b3858}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1b2c53 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1050px;margin:auto;padding:24px 22px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.35rem;font-weight:800;letter-spacing:-.5px}.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:.92rem}
+main{max-width:900px;margin:36px auto;padding:0 20px}.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.75rem;text-align:center}
+h1{text-align:center;font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:10px 0}.sub{text-align:center;color:var(--muted);margin:0 auto 30px;max-width:580px}
+.card{background:linear-gradient(145deg,var(--panel),#11192c);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 60px #0003}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:20px}
+.group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}label{color:var(--muted);font-size:.88rem}
+select,button{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--panel2);color:var(--text);font:inherit}
+button{cursor:pointer;font-weight:650}button.primary{background:var(--accent);border-color:var(--accent);color:#071126}button:hover{filter:brightness(1.1)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stat{background:#0d1528;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center}.stat strong{display:block;font-size:1.55rem}.stat small{color:var(--muted)}
+.passage{background:#0b1325;border:1px solid var(--line);border-radius:14px;padding:20px;min-height:145px;font-size:1.13rem;line-height:1.9;letter-spacing:.2px;color:#aebbd5}
+.passage span.correct{color:var(--good)}.passage span.incorrect{color:var(--bad);background:#ff6b7d22;border-radius:3px}.passage span.current{border-bottom:2px solid var(--accent)}
+textarea{width:100%;margin-top:14px;resize:vertical;min-height:105px;border:1px solid var(--line);border-radius:14px;background:#0d1528;color:var(--text);padding:15px;font:1rem/1.6 inherit;outline:none}
+textarea:focus{border-color:var(--accent)}textarea:disabled{opacity:.6}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}.hint{text-align:center;color:var(--muted);font-size:.85rem;margin:15px 0 0}
+.result{display:none;margin-top:18px;padding:15px;border-radius:13px;background:#102c2a;border:1px solid #245c50;color:#caffed;text-align:center}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.feature{padding:18px;border:1px solid var(--line);background:#111a2d;border-radius:14px}.feature b{display:block;margin-bottom:5px}.feature p{margin:0;color:var(--muted);font-size:.9rem}
+footer{text-align:center;color:var(--muted);padding:35px 15px;font-size:.85rem}
+@media(max-width:620px){header{padding:18px}nav{display:none}main{margin:20px auto}.card{padding:15px}.stats{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}.controls{align-items:flex-start}.passage{font-size:1rem}}
+</style>
+</head>
+<body>
+<header><div class="logo">Type<span>Sprint</span></div><nav><a href="#test">Typing test</a><a href="#features">Features</a></nav></header>
+<main>
+<div class="eyebrow">Free typing practice</div>
+<h1>Find your typing flow.</h1>
+<p class="sub">Test your speed, improve your accuracy, and build confidence one word at a time.</p>
+<section class="card" id="test">
+<div class="controls">
+<div class="group"><label for="duration">Time</label><select id="duration"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></div>
+<div class="group"><label for="level">Level</label><select id="level"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div>
+<button id="restart" class="primary">New test ↻</button>
+</div>
+<div class="stats">
+<div class="stat"><strong id="time">60</strong><small>Seconds left</small></div>
+<div class="stat"><strong id="wpm">0</strong><small>WPM</small></div>
+<div class="stat"><strong id="accuracy">100%</strong><small>Accuracy</small></div>
+<div class="stat"><strong id="errors">0</strong><small>Errors</small></div>
+</div>
+<div class="passage" id="passage" aria-label="Text to type"></div>
+<textarea id="typing" placeholder="Click here and start typing the text above..." spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+<div class="actions"><button id="reset">Reset</button><button id="start" class="primary">Start typing</button></div>
+<div class="hint">The timer starts when you begin typing. Keep going until time runs out.</div>
+<div class="result" id="result"></div>
+</section>
+<section class="features" id="features">
+<div class="feature"><b>⚡ Live speed</b><p>See your words-per-minute score update as you type.</p></div>
+<div class="feature"><b>🎯 Accuracy tracking</b><p>Spot mistakes and work toward more accurate typing.</p></div>
+<div class="feature"><b>📈 Practice your way</b><p>Choose a time limit and difficulty that suits your practice.</p></div>
+</section>
+</main>
+<footer>© 2026 TypeSprint. Practice a little every day.</footer>
+<script>
+const texts={
+easy:["Small steps every day can lead to big improvements. Stay patient, keep practicing, and enjoy learning something new.","A good book can take you to a new place. Read a little, think deeply, and share what you learn with others."],
+medium:["Technology helps people solve problems, share ideas, and connect across the world. Learning new skills takes time, curiosity, and consistent practice.","A successful project begins with a clear goal. Break the work into smaller tasks, test each part carefully, and improve the result using useful feedback."],
+hard:["Reliable software is built through careful planning, thoughtful design, testing, and continuous improvement. Clear communication helps teams identify problems before they become expensive.","Digital tools can make information easier to access, but thoughtful decisions still matter. Strong security, accessibility, and responsible design should be considered throughout development."]
+};
+const $=id=>document.getElementById(id);
+let target="",timer=null,remaining=60,started=false,finished=false,startAt=0;
+function makeText(){let pool=texts[$("level").value],s="";while(s.length<650)s+=(s?" ":"")+pool[Math.floor(Math.random()*pool.length)];return s}
+function render(){let typed=$("typing").value;let html="";for(let i=0;i<target.length;i++){let c=target[i],cl=i<typed.length?(typed[i]===c?"correct":"incorrect"):(i===typed.length?"current":"");html+=`<span class="${cl}">${c===" "?"&nbsp;":escapeHtml(c)}</span>`}$("passage").innerHTML=html}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function stats(){let typed=$("typing").value,correct=0,errors=0;for(let i=0;i<typed.length;i++){if(typed[i]===target[i])correct++;else errors++}let elapsed=started?Math.max(1,(Date.now()-startAt)/60000):0;let wpm=elapsed?Math.round((correct/5)/elapsed):0;let acc=typed.length?Math.round(correct/typed.length*100):100;$("wpm").textContent=wpm;$("accuracy").textContent=acc+"%";$("errors").textContent=errors;render()}
+function stop(){clearInterval(timer);finished=true;$("typing").disabled=true;stats();$("result").style.display="block";$("result").textContent=`Test complete — ${$("wpm").textContent} WPM with ${$("accuracy").textContent} accuracy. Keep practicing!`}
+function tick(){remaining--; $("time").textContent=remaining;if(remaining<=0)stop()}
+function begin(){if(started||finished)return;started=true;startAt=Date.now();timer=setInterval(tick,1000)}
+function reset(){clearInterval(timer);remaining=Number($("duration").value);started=false;finished=false;target=makeText();$("typing").value="";$("typing").disabled=false;$("time").textContent=remaining;$("wpm").textContent="0";$("accuracy").textContent="100%";$("errors").textContent="0";$("result").style.display="none";render()}
+$("typing").addEventListener("input",()=>{if(!started)begin();stats();if($("typing").value.length>=target.length)stop()});
+$("start").addEventListener("click",()=>{$("typing").focus();begin()});
+$("restart").addEventListener("click",reset);$("reset").addEventListener("click",reset);
+$("duration").addEventListener("change",reset);$("level").addEventListener("change",reset);
+reset();
+</script>
+</body>
+</html>
